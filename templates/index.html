@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ancient DNA Dashboard</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="glass-panel">
+            <h1>aDNA Scientific Dashboard</h1>
+            <p>Exploring Polygenic Risk Scores Across Time and Geography</p>
+        </header>
+
+        <main class="grid-container">
+            <section class="map-section glass-panel">
+                <h2>Sample Geographic Distribution</h2>
+                <div id="map"></div>
+            </section>
+
+            <section class="stats-section glass-panel">
+                <h2>PRS by Continent</h2>
+                <div id="continent-plot" class="plot-container"></div>
+                <div id="continent-stats" class="stats-result"></div>
+            </section>
+
+            <section class="stats-section glass-panel">
+                <h2>PRS by Historical Period</h2>
+                <div id="period-plot" class="plot-container"></div>
+                <div id="period-stats" class="stats-result"></div>
+            </section>
+            
+            <section class="eda-section glass-panel">
+                <h2>Exploratory Data Analysis (EDA)</h2>
+                <div class="eda-grid">
+                    <div id="eda-continent" class="eda-plot"></div>
+                    <div id="eda-period" class="eda-plot"></div>
+                    <div id="eda-sex" class="eda-plot"></div>
+                    <div id="eda-coverage" class="eda-plot"></div>
+                    <div id="eda-age" class="eda-plot" style="grid-column: span 2;"></div>
+                    <div id="eda-mt" class="eda-plot"></div>
+                    <div id="eda-y" class="eda-plot"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
